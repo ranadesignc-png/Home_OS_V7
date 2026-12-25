@@ -1,14 +1,26 @@
-HOME OS V8.2 - iPhone 16
+HOME OS V8.3 — iPhone 16
 
-Mise a jour depuis V7 :
-- Dettes : validation des montants, solde restant, statut soldee/en cours et historique date/ montant / note des reglements.
-- Stock : mouvements traces pour les achats de tickets, ajouts manuels, ajustements et changements d'emplacement ; historique des mouvements et prix d'achat par ligne.
-- Anti-doublon sur ajout manuel (meme produit, emplacement et unite) ; les lignes de ticket fusionnent seulement si produit, emplacement et unite correspondent exactement apres normalisation du nom.
-- Synchronisation de la liste de courses : les suggestions de stock qui ne sont plus sous le seuil sont retirees (les articles coches et les ajouts manuels sont conserves).
-- Famille : photos individuelles, ajout/remplacement/suppression ; photos redimensionnees et stockees localement sur cet iPhone.
+Nouveautés :
+- Charges fixes et contrats : bouton « Valider paiement » avec montant réellement payé, date réelle et note/référence.
+- Paiements partiels possibles : le solde restant est affiché et l'échéance ne se renouvelle qu'une fois le montant du cycle entièrement réglé.
+- À la fin du paiement complet, la prochaine échéance est calculée depuis la date réelle du dernier règlement : 1 mois, 3 mois, 1 an ou 7 jours selon la fréquence. Les fins de mois sont gérées (ex. 31 janvier → dernier jour de février → 31 mars).
+- Chaque paiement crée une dépense liée dans Transactions et un historique dans le contrat. Les dépenses liées ne peuvent pas être modifiées/supprimées séparément, pour éviter les écarts entre l'historique et la comptabilité.
+- Alertes : les échéances en retard sont maintenant signalées, pas seulement celles des 7 prochains jours.
+- Correction des dates locales (Tunisie) pour éviter les décalages dus à UTC.
+- Le solde disponible ne soustrait plus une deuxième fois les charges déjà payées : il tient compte des paiements saisis et du reste à payer des charges exigibles ce mois-ci.
+- Synchronisation de stockage améliorée avec horodatage pour limiter le risque qu'un ancien état IndexedDB remplace une sauvegarde locale plus récente.
+- Les dettes, stocks, photos de famille et tickets V8.2 sont conservés ; la migration ajoute simplement l'historique des paiements des contrats.
 
-Installation : remplace les fichiers de la version precedente par tous les fichiers de cette archive a la racine de ton hebergement GitHub Pages. Avant la mise a jour, exporte une sauvegarde JSON depuis Reglages. Conserve la meme adresse du site et le meme navigateur pour retrouver les donnees locales.
+Installation :
+1. Depuis HOME OS V8.2, exporte d'abord une sauvegarde JSON dans Réglages.
+2. Décompresse cette archive et remplace les fichiers de l'ancien hébergement par les fichiers à la racine de l'archive (index.html, sw.js, manifest.webmanifest et dossier icons).
+3. Conserve la même adresse GitHub Pages et le même navigateur Safari sur l'iPhone. Ne supprime pas les données du site.
+4. Ouvre le site dans Safari, actualise-le puis relance le raccourci.
 
-Les donnees restent dans le navigateur de l'iPhone (localStorage + IndexedDB). Les photos de famille et tickets sont integrees a la sauvegarde JSON ; garde une copie securisee. Ne partage pas cette sauvegarde publiquement.
+Données :
+- Même clé localStorage : maisonOS_local_v1.
+- Même base IndexedDB : HomeOS_DB / store state / clé main.
+- Aucun compte ni cloud ; les données et photos restent dans le navigateur de l'iPhone.
+- Exporte régulièrement une sauvegarde JSON et garde-la dans un endroit sûr.
 
-OCR ticket : Tesseract.js et les donnees francaises sont telecharges au premier usage ; l'analyse est faite dans le navigateur. Verifie toujours les articles, quantites, prix et total avant envoi au stock.
+Limite importante : les alertes d'échéance sont calculées lorsque HOME OS est ouvert. Cette PWA locale ne garantit pas l'envoi de notifications push lorsque Safari/l'application est fermé.
