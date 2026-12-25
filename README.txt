@@ -1,4 +1,4 @@
-HOME OS V8 - iPhone 16
+HOME OS V8.2 - iPhone 16
 
 Mise a jour depuis V7 :
 - Dettes : validation des montants, solde restant, statut soldee/en cours et historique date/ montant / note des reglements.
