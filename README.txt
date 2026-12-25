@@ -1,9 +1,14 @@
-HOME OS V7 - iPhone 16
+HOME OS V8 - iPhone 16
 
-Upload all files at the root of your GitHub Pages repository. Open the HTTPS site in Safari, then Share > Add to Home Screen.
+Mise a jour depuis V7 :
+- Dettes : validation des montants, solde restant, statut soldee/en cours et historique date/ montant / note des reglements.
+- Stock : mouvements traces pour les achats de tickets, ajouts manuels, ajustements et changements d'emplacement ; historique des mouvements et prix d'achat par ligne.
+- Anti-doublon sur ajout manuel (meme produit, emplacement et unite) ; les lignes de ticket fusionnent seulement si produit, emplacement et unite correspondent exactement apres normalisation du nom.
+- Synchronisation de la liste de courses : les suggestions de stock qui ne sont plus sous le seuil sont retirees (les articles coches et les ajouts manuels sont conserves).
+- Famille : photos individuelles, ajout/remplacement/suppression ; photos redimensionnees et stockees localement sur cet iPhone.
 
-Ticket OCR: take/select a photo and tap Lire automatiquement la photo. Tesseract.js and French language data are downloaded on first use; OCR is processed in the browser. The receipt image and recognized text are not sent to an OCR API. Internet is required for the initial engine/language download.
+Installation : remplace les fichiers de la version precedente par tous les fichiers de cette archive a la racine de ton hebergement GitHub Pages. Avant la mise a jour, exporte une sauvegarde JSON depuis Reglages. Conserve la meme adresse du site et le meme navigateur pour retrouver les donnees locales.
 
-OCR is a suggestion only. Verify every product, quantity, unit price and total before sending to stock.
+Les donnees restent dans le navigateur de l'iPhone (localStorage + IndexedDB). Les photos de famille et tickets sont integrees a la sauvegarde JSON ; garde une copie securisee. Ne partage pas cette sauvegarde publiquement.
 
-V7 preserves the V6 localStorage key and IndexedDB database. Export a JSON backup before updating.
+OCR ticket : Tesseract.js et les donnees francaises sont telecharges au premier usage ; l'analyse est faite dans le navigateur. Verifie toujours les articles, quantites, prix et total avant envoi au stock.
